@@ -3,84 +3,333 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon Site Web</title>
+  <title>Ocazio — Portefeuilles en Cuir Pleine Fleur</title>
   <style>
+    :root {
+      --bg-dark: #141210;
+      --bg-card: #1d1a17;
+      --gold: #c69f68;
+      --gold-light: #e0be8d;
+      --text-main: #f5f2ed;
+      --text-muted: #b0a89f;
+      --border: rgba(198, 159, 104, 0.25);
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     body {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 40px 32px;
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-      color: #38bdf8;
-    }
-
-    p {
-      color: #cbd5e1;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
       line-height: 1.6;
-      margin-bottom: 24px;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    /* En-tête */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 8%;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(20, 18, 16, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Bannière principale */
+    .hero {
+      text-align: center;
+      padding: 110px 8% 90px;
+      background: radial-gradient(circle at top, #28211b 0%, var(--bg-dark) 70%);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      max-width: 780px;
+      margin: 0 auto 24px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 36px;
+      font-size: 1.1rem;
     }
 
     .btn {
       display: inline-block;
-      background-color: #38bdf8;
-      color: #0f172a;
+      background-color: var(--gold);
+      color: #141210;
       text-decoration: none;
+      padding: 14px 34px;
+      font-size: 0.9rem;
       font-weight: 600;
-      padding: 12px 24px;
-      border-radius: 8px;
-      transition: transform 0.2s, background-color 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-radius: 4px;
+      transition: background-color 0.3s, transform 0.2s;
     }
 
     .btn:hover {
-      background-color: #7dd3fc;
+      background-color: var(--gold-light);
       transform: translateY(-2px);
     }
 
+    /* Sections */
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    /* Grille Produits */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+    }
+
+    /* Engagements */
+    .features {
+      background-color: #191613;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature-box {
+      text-align: center;
+      padding: 16px;
+    }
+
+    .feature-box h3 {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .contact p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* Pied de page */
     footer {
-      margin-top: 28px;
+      text-align: center;
+      padding: 30px 8%;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
       font-size: 0.85rem;
-      color: #64748b;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+      }
+      nav a {
+        margin: 0 12px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <main class="card">
-    <h1>Bienvenue sur mon site !</h1>
-    <p>
-      Bravo, votre site est maintenant hébergé gratuitement sur GitHub Pages.
-      Vous pouvez modifier ce texte à tout moment directement dans votre dépôt.
-    </p>
-    <a href="mailto:contact@exemple.com" class="btn">Me contacter</a>
-    <footer>
-      © 2026 — Mon Site Web
-    </footer>
+  <header>
+    <a href="#" class="logo">Ocazio</a>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#qualite">Savoir-faire</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-tag">Maroquinerie d'exception</span>
+      <h1>L'élégance du cuir pleine fleur</h1>
+      <p>
+        Des portefeuilles conçus pour traverser les années avec caractère.
+        Sélection rigoureuse des peaux, finitions soignées et patine authentique.
+      </p>
+      <a href="#collection" class="btn">Découvrir la collection</a>
+    </section>
+
+    <section id="collection">
+      <div class="section-title">
+        <h2>Nos Modèles Emblématiques</h2>
+        <p>Façonnés en cuir pleine fleur véritable</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="card-badge">Classique</span>
+          <h3>Le Souverain</h3>
+          <p>Portefeuille deux volets fin, 6 emplacements cartes, compartiment billets doublé et cuir grainé cognac.</p>
+          <div class="price">89 €</div>
+        </div>
+
+        <div class="card">
+          <span class="card-badge">Essentiel</span>
+          <h3>Le Minimaliste</h3>
+          <p>Porte-cartes compact pour poche avant, tranches filetées à la main et protection RFID intégrée.</p>
+          <div class="price">59 €</div>
+        </div>
+
+        <div class="card">
+          <span class="card-badge">Signature</span>
+          <h3>Le Voyageur</h3>
+          <p>Grand format zippé pensé pour le quotidien exigeant : cartes, monnaie, papiers et passeport.</p>
+          <div class="price">119 €</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="qualite" class="features">
+      <div class="grid">
+        <div class="feature-box">
+          <h3>Cuir Pleine Fleur</h3>
+          <p>La partie la plus noble et résistante de la peau, qui s'embellit naturellement avec le temps.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Finitions Précises</h3>
+          <p>Coutures renforcées et bords soigneusement teints pour une tenue irréprochable.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Livraison Soignée</h3>
+          <p>Chaque pièce est expédiée dans un coffret élégant, prêt à offrir ou à s'offrir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="section-title">
+        <h2>Commander ou nous écrire</h2>
+      </div>
+      <p>
+        Une question sur un modèle, une commande personnalisée ou un partenariat ?
+        Contactez directement notre équipe.
+      </p>
+      <a href="mailto:contact@ocazio.fr" class="btn">contact@ocazio.fr</a>
+    </section>
   </main>
+
+  <footer>
+    © 2026 Ocazio.fr — Tous droits réservés.
+  </footer>
 
 </body>
 </html>
