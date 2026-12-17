@@ -18,7 +18,7 @@
       --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -258,9 +258,19 @@
     .detail-index { flex: 0 0 auto; color: var(--accent); font-family: var(--serif); font-size: 1.2rem; }
     .detail h3 { margin: 0 0 8px; font-size: 1.32rem; }
     .detail p { max-width: 360px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.75; }
+    .detail-photo {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: 170px;
+      object-fit: cover;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+    }
+
     .craft {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.1fr .9fr;
       align-items: center;
       gap: 50px;
       padding: 65px clamp(28px, 7vw, 88px);
@@ -268,6 +278,14 @@
     }
     .craft h2 { max-width: 460px; font-size: clamp(2rem, 3.5vw, 3rem); }
     .craft p { max-width: 470px; margin: 14px 0 0; color: #62665f; font-size: .9rem; line-height: 1.8; }
+    .craft-side { display: grid; gap: 22px; }
+    .craft-photo {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border: 1px solid rgba(29, 33, 30, .12);
+    }
     .craft-note {
       padding-left: 30px;
       border-left: 1px solid #c8c3b9;
@@ -296,6 +314,7 @@
       .product-stage { min-height: min(68vw, 430px); }
       .wallet-fallback { width: 64%; }
       .details { padding-block: 78px; }
+      .craft { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 36px, 480px); }
@@ -361,7 +380,15 @@
       <div class="showcase">
         <div class="product-stage" id="product-stage" data-color="maroon">
           <div class="wallet-fallback" aria-hidden="true"></div>
-          <img class="product-image" id="product-image" src="images/ocazio-wallet-maroon.jpg" alt="Portefeuille Ocazio en cuir pleine fleur, coloris Maroon" hidden onload="this.hidden = false; this.parentElement.classList.add('has-image')" onerror="this.hidden = true; this.parentElement.classList.remove('has-image')">
+          <img
+            class="product-image"
+            id="product-image"
+            src="images/ocazio-wallet-maroon.jpg"
+            alt="Portefeuille Ocazio en cuir pleine fleur, coloris Maroon"
+            hidden
+            onload="this.hidden = false; this.parentElement.classList.add('has-image')"
+            onerror="this.hidden = true; this.parentElement.classList.remove('has-image')"
+          >
           <span class="image-caption">Cuir pleine fleur · Ocazio</span>
         </div>
         <div class="showcase-meta">
@@ -390,19 +417,45 @@
       <div class="detail-grid">
         <article class="detail">
           <span class="detail-index">01</span>
-          <div><h3>Vos papiers d'identité</h3><p>Un emplacement dédié à l'ancienne grande carte nationale d'identité française (105 × 74 mm), et une poche au format ID-1 standard (85,6 × 54 mm), adaptée aux cartes d'identité récentes.</p></div>
+          <div>
+            <h3>Vos papiers d'identité</h3>
+            <p>Un emplacement dédié à l'ancienne grande carte nationale d'identité française (105 × 74 mm), et une poche au format ID-1 standard (85,6 × 54 mm), adaptée aux cartes d'identité récentes.</p>
+          </div>
         </article>
         <article class="detail">
           <span class="detail-index">02</span>
-          <div><h3>Cartes du quotidien</h3><p>Des fentes pensées pour garder vos cartes bancaires et cartes de fidélité accessibles et bien rangées.</p></div>
+          <div>
+            <h3>Cartes du quotidien</h3>
+            <p>Des fentes pensées pour garder vos cartes bancaires et cartes de fidélité accessibles et bien rangées.</p>
+            <img
+              class="detail-photo"
+              src="images/ocazio-leather-craft-stitching.jpg"
+              alt="Finitions de couture sur le cuir du portefeuille Ocazio"
+              loading="lazy"
+              onerror="this.remove()"
+            >
+          </div>
         </article>
         <article class="detail">
           <span class="detail-index">03</span>
-          <div><h3>Compartiment billets</h3><p>Une poche plate sur toute la longueur accueille les billets sans les plier.</p></div>
+          <div>
+            <h3>Compartiment billets</h3>
+            <p>Une poche plate sur toute la longueur accueille les billets sans les plier.</p>
+          </div>
         </article>
         <article class="detail">
           <span class="detail-index">04</span>
-          <div><h3>Poche monnaie fermée</h3><p>Un compartiment à pièces enveloppé d'un rabat en cuir et fermé par un bouton-pression en laiton.</p></div>
+          <div>
+            <h3>Fermeture &amp; monnaie</h3>
+            <p>Un compartiment à pièces enveloppé d'un rabat en cuir et une fermeture soignée pensée pour sécuriser vos effets au quotidien.</p>
+            <img
+              class="detail-photo"
+              src="images/ocazio-leather-folio-lock.jpeg"
+              alt="Détail de fermeture et rabat en cuir Ocazio"
+              loading="lazy"
+              onerror="this.remove()"
+            >
+          </div>
         </article>
       </div>
     </section>
@@ -412,8 +465,17 @@
         <p class="eyebrow">La signature Ocazio</p>
         <h2 id="craft-title">Une matière qui vous ressemble.</h2>
         <p>Le cuir pleine fleur conserve le grain naturel de la peau et gagne en nuances au fil de vos journées. À l'extérieur, le nom « Ocazio » est embossé dans le cuir, en signature discrète.</p>
+        <p class="craft-note">Une pièce façonnée pour vous accompagner longtemps, et mieux vous appartenir avec le temps.</p>
       </div>
-      <p class="craft-note">Une pièce façonnée pour vous accompagner longtemps, et mieux vous appartenir avec le temps.</p>
+      <div class="craft-side">
+        <img
+          class="craft-photo"
+          src="images/ocazio-leather-craft-stitching-work.jpg"
+          alt="Travail artisanal de couture du cuir pour le portefeuille Ocazio"
+          loading="lazy"
+          onerror="this.remove()"
+        >
+      </div>
     </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
